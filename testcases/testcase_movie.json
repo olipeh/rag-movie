@@ -1,0 +1,14 @@
+[
+    {
+        "input": "Who directed the movie Inception?",
+        "expected_output": "Christopher Nolan"
+    },
+    {
+        "input": "What is the plot of The Matrix?",
+        "expected_output": "The Matrix is about a dystopian future where humans are trapped in a simulated reality."
+    },
+    {
+        "input": "When was Titanic released?",
+        "expected_output": "1997"
+    }
+]
