@@ -2,10 +2,39 @@
 
 A tiny RAG app (LangChain + FAISS + Gemini or OpenAI over `data/movies_wikipedia.txt`) to practise testing with deepeval.
 
-## Run
+## Run in GitHub Codespaces (no install needed)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/OWNER/REPO?quickstart=1)
+
+Students can run everything in the browser. A personal GitHub account includes free Codespaces hours every month.
+
+1. **Get a free Gemini key** at https://aistudio.google.com/apikey.
+2. **Click the badge above** (or on the repo page: *Code → Codespaces → Create codespace on main*). On the setup page GitHub asks for `GOOGLE_API_KEY`: paste your key there. It is stored as your own Codespaces secret, never in the code.
+   - Already created the codespace without a key? Add it at https://github.com/settings/codespaces (*Codespaces secrets → New secret*, name `GOOGLE_API_KEY`, give it access to this repo), then *Rebuild* or restart the codespace. Or, for one terminal only: `export GOOGLE_API_KEY=...`
+3. **Wait for setup** (first start takes a few minutes while `pip install -r requirements.txt` runs).
+4. **Start the app** in the terminal:
+   ```bash
+   uvicorn app:app --host 0.0.0.0 --port 8000
+   ```
+   A browser tab opens automatically (or open the *Ports* tab and click the globe icon next to port 8000). Ask a question.
+5. **Run deepeval** in a second terminal (click `+` in the terminal panel) while the app keeps running:
+   ```bash
+   deepeval test run tests/test_deepeval_ask.py
+   ```
+6. **Look at the recorded answers**:
+   ```bash
+   sqlite3 ragmovie.db "select id, question, answer from answers order by id desc limit 5;"
+   ```
+   (or `python -c "from db import AnswerStore; print(AnswerStore().list(limit=5))"` if `sqlite3` is missing).
+
+Tips: stop the codespace when you are done (*Codespaces* menu → *Stop current codespace*) so it does not use up your free hours. No key at all? `RAG_FAKE_LLM=1 uvicorn app:app --host 0.0.0.0` runs the app offline (the deepeval judge still needs a key).
+
+## Run locally
+
+Needs **Python 3.11 or newer** (3.12 recommended). Check with `python3 --version`; the macOS built-in Python 3.9 is too old.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3.12 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 export GOOGLE_API_KEY=...                            # Windows: set GOOGLE_API_KEY=...
 uvicorn app:app --reload
