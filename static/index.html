@@ -25,7 +25,7 @@
 <p class="sub">Ask about Inception, The Matrix or Titanic.</p>
 
 <form id="f">
-  <input id="q" placeholder="Who directed the movie Inception?" autocomplete="off" autofocus required>
+  <input id="q" placeholder="Who directed the movie Inception?" autocomplete="off" maxlength="500" required>
   <button id="b">Ask</button>
 </form>
 <div class="examples">
@@ -58,7 +58,7 @@ f.addEventListener("submit", async (e) => {
       body: JSON.stringify({ question, source: "ui" })
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail ? JSON.stringify(data.detail) : res.statusText);
+    if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : data.detail ? JSON.stringify(data.detail) : res.statusText);
     const ctx = (data.contexts || []).map(c => `<li>${esc(c)}</li>`).join("");
     const meta = [data.id != null ? `record #${data.id}` : "",
                   data.latency_ms != null ? `${Math.round(data.latency_ms)} ms` : ""]

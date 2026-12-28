@@ -1,0 +1,15 @@
+# Render Blueprint: free online demo. See DEPLOY.md.
+services:
+  - type: web
+    name: rag-movie-demo
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements-web.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GOOGLE_API_KEY
+        sync: false # Render asks for it; never write the key in this file

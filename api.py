@@ -33,7 +33,7 @@ _db_ready = False
 
 
 class AskRequest(BaseModel):
-    question: str = Field(..., min_length=1, examples=["Who directed the movie Inception?"])
+    question: str = Field(..., min_length=1, max_length=500, examples=["Who directed the movie Inception?"])
     # Optional, for test scripts: tag the DB row with a deepeval run and the expected answer.
     run_id: Optional[str] = None
     expected_output: Optional[str] = None
@@ -77,6 +77,11 @@ def ask(req: AskRequest) -> AskResponse:
     except Exception as exc:  # surface LLM/API-key errors as 502, and log the failure
         latency_ms = round((time.perf_counter() - start) * 1000, 1)
         _record(req, question, None, [], latency_ms, error=f"{type(exc).__name__}: {exc}")
+        if "RESOURCE_EXHAUSTED" in str(exc):  # Gemini 429
+            raise HTTPException(
+                status_code=429,
+                detail="The free Gemini quota is used up for now. Please try again later.",
+            ) from exc
         raise HTTPException(status_code=502, detail=f"RAG pipeline failed: {exc}") from exc
     latency_ms = round((time.perf_counter() - start) * 1000, 1)
     answer = result["answer"]

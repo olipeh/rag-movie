@@ -50,6 +50,10 @@ Open http://127.0.0.1:8000, type a question, see the answer and the retrieved ch
 - deepeval run of the 3 sample questions: `python eval_movies.py`
 - deepeval tests against the running app: `deepeval test run tests/test_deepeval_ask.py`
 
+## Free online demo
+
+`render.yaml` deploys the app to Render's free plan. Steps (in Indonesian), limits and the WordPress embed code: [DEPLOY.md](DEPLOY.md).
+
 ## Provider settings
 
 Everything is chosen by env vars; the defaults are all on Gemini's free tier.
@@ -83,5 +87,6 @@ Returns `{"id", "question", "answer", "contexts", "latency_ms"}`. Every call is 
 - `app.py` — FastAPI server: `/` page, includes `api.py`
 - `api.py` — `POST /api/ask` endpoint; `db.py` / `schema.sql` — answer log
 - `static/index.html` — the page
+- `render.yaml` / `requirements-web.txt` — free online demo on Render
 - `judge.py` — picks deepeval's judge model (Gemini or OpenAI)
 - `eval_movies.py` — fixed copy of `movies.py` (original left untouched)

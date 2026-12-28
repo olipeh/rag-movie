@@ -1,0 +1,9 @@
+# Only what the web demo needs (no deepeval/pytest/OpenAI), so it fits a 512 MB free server.
+# Used by render.yaml. For local work and deepeval, keep using requirements.txt.
+langchain-core==1.9.4
+langchain-community==0.4.2
+langchain-google-genai==4.6.0
+langchain-text-splitters==1.2.0
+faiss-cpu==1.16.1
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
