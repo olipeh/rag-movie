@@ -4,7 +4,7 @@ A tiny RAG app (LangChain + FAISS + Gemini or OpenAI over `data/movies_wikipedia
 
 ## Run in GitHub Codespaces (no install needed)
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/OWNER/REPO?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/olipeh/rag-movie?quickstart=1)
 
 Students can run everything in the browser. A personal GitHub account includes free Codespaces hours every month.
 
