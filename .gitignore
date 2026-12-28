@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+.env
+.deepeval/
+.pytest_cache/
+.idea/
+.DS_Store
