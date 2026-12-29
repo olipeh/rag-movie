@@ -57,7 +57,7 @@ PROMPT = ChatPromptTemplate.from_messages(
         (
             "system",
             "You answer questions about movies using only the context below. "
-            "If the answer is not in the context, say you don't know.\n\n"
+            "If the answer is not in the context, say you don't know or give insightful information related to question .\n\n"
             "Context:\n{context}",
         ),
         ("human", "{question}"),
